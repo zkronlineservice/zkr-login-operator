@@ -96,22 +96,22 @@
   <div class="login-card">
     <div class="logo-badge">ZKR</div>
     <h1>ZKR Online Service</h1>
-    <p class="subtitle">আমাৰ ডিজিটেল সেৱা প’ৰ্টেলত প্ৰৱেশ কৰিবলৈ অনুগ্ৰহ কৰি এবাৰ লগিন কৰক</p>
+    <p class="subtitle">You can Find all the government website links in one place for better experience</p>
 
     <div class="info-box">
-      এবাৰ লগিন কৰাৰ পিছত দ্বিতীয়বাৰ লগিন কৰাৰ প্ৰয়োজন নহ’ব।
+      If you login once, you don't need to login again.
     </div>
 
     <button id="loginBtn" type="button" class="google-btn">Continue with Google</button>
 
-    <div id="statusText" class="status-text">বুটামটো টিপি চাওক</div>
+    <div id="statusText" class="status-text">Please Click to Login</div>
   </div>
 
   <script type="module">
     const statusText = document.getElementById("statusText");
     const loginBtn = document.getElementById("loginBtn");
 
-    statusText.textContent = "স্ক্ৰিপ্ট লোড হৈছে...";
+    statusText.textContent = "Loading Please Wait...";
 
     (async () => {
       try {
@@ -147,7 +147,7 @@
         await setPersistence(auth, browserLocalPersistence).catch(() => {});
         await getRedirectResult(auth).catch((err) => {
           if (err && err.message) {
-            statusText.textContent = "লগিন ত্ৰুটি: " + err.message;
+            statusText.textContent = "error Login: " + err.message;
           }
         });
 
@@ -158,12 +158,12 @@
             if (typeof gtag === "function") {
               gtag("event", "login", { method: "Google" });
             }
-            statusText.textContent = "লগিন সফল! মূল পেজলৈ যোৱা হৈছে...";
+            statusText.textContent = "Login Successful Please Wait...";
             setTimeout(() => {
               window.location.replace(MAIN_WEBSITE_URL);
             }, 500);
           } else if (!user) {
-            statusText.textContent = "লগিন কৰিবলৈ বুটামটো টিপক";
+            statusText.textContent = "Please Click To Login";
           }
         });
 
@@ -171,7 +171,7 @@
           if (typeof gtag === "function") {
             gtag("event", "login_button_click");
           }
-          statusText.textContent = "Google লগিন খোলা হৈছে...";
+          statusText.textContent = "Google Login has Open...";
 
           try {
             await setPersistence(auth, browserLocalPersistence);
@@ -180,12 +180,12 @@
             try {
               await signInWithRedirect(auth, provider);
             } catch (redErr) {
-              statusText.textContent = "ত্ৰুটি: " + (redErr && redErr.message ? redErr.message : redErr);
+              statusText.textContent = "error: " + (redErr && redErr.message ? redErr.message : redErr);
             }
           }
         });
       } catch (err) {
-        statusText.textContent = "ত্ৰুটি: " + (err && err.message ? err.message : err);
+        statusText.textContent = "error: " + (err && err.message ? err.message : err);
       }
     })();
   </script>
