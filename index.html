@@ -245,25 +245,14 @@
       }
     };
 
-    window.signInWithGoogle = async function () {
+        window.signInWithGoogle = async function () {
       try {
-        await signInWithPopup(auth, provider);
+        await signInWithRedirect(auth, provider);
       } catch (err) {
-        if (
-          err.code === "auth/popup-blocked" ||
-          err.code === "auth/cancelled-popup-request" ||
-          err.code === "auth/operation-not-supported-in-this-environment"
-        ) {
-          try {
-            await signInWithRedirect(auth, provider);
-          } catch (redirectErr) {
-            alert("লগিন ত্ৰুটি: " + (redirectErr.message || redirectErr.code));
-          }
-        } else {
-          alert("Google Sign-In ত্ৰুটি: " + (err.message || err.code));
-        }
+        alert("লগিন ত্ৰুটি: " + (err.message || err.code));
       }
     };
+      
 
     window.logoutUser = async function () {
       await signOut(auth);
