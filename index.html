@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ZKR Online Service - Login</title>
 
-  <!-- Google Analytics (GA4) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-YTQY6TCN0K"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -37,11 +36,6 @@
       padding: 34px 26px;
       text-align: center;
       box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
-      animation: fadeIn 0.4s ease;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
     }
     .logo-badge {
       width: 68px;
@@ -55,8 +49,6 @@
       justify-content: center;
       font-size: 22px;
       font-weight: 800;
-      letter-spacing: 1px;
-      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
     }
     h1 {
       font-size: 23px;
@@ -67,7 +59,7 @@
     .subtitle {
       font-size: 14px;
       color: #64748b;
-      margin-bottom: 24px;
+      margin-bottom: 20px;
       line-height: 1.5;
     }
     .info-box {
@@ -77,50 +69,26 @@
       padding: 12px 14px;
       font-size: 13px;
       color: #334155;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
     .google-btn {
       width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 12px;
-      background: #ffffff;
-      color: #1e293b;
-      border: 1.5px solid #cbd5e1;
-      padding: 13px 18px;
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      padding: 14px 18px;
       border-radius: 12px;
       font-size: 15px;
       font-weight: 700;
       cursor: pointer;
-      transition: all 0.2s ease;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-    }
-    .google-btn:hover {
-      background: #f1f5f9;
-      border-color: #94a3b8;
-      transform: translateY(-1px);
-    }
-    .google-btn:active {
-      transform: scale(0.99);
-    }
-    .google-icon {
-      width: 20px;
-      height: 20px;
     }
     .status-text {
       margin-top: 16px;
       font-size: 13px;
-      color: #2563eb;
+      color: #1e293b;
       font-weight: 600;
-      min-height: 20px;
-    }
-    .footer-note {
-      margin-top: 22px;
-      padding-top: 14px;
-      border-top: 1px solid #f1f5f9;
-      font-size: 11.5px;
-      color: #94a3b8;
+      min-height: 22px;
+      word-break: break-word;
     }
   </style>
 </head>
@@ -134,117 +102,92 @@
       এবাৰ লগিন কৰাৰ পিছত দ্বিতীয়বাৰ লগিন কৰাৰ প্ৰয়োজন নহ’ব।
     </div>
 
-    <button id="loginBtn" type="button" class="google-btn">
-      <svg class="google-icon" viewBox="0 0 24 24">
-        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
-        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
-        <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
-        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
-      </svg>
-      Continue with Google
-    </button>
+    <button id="loginBtn" type="button" class="google-btn">Continue with Google</button>
 
-    <div id="statusText" class="status-text">পৰীক্ষা কৰি থকা হৈছে...</div>
-
-    <div class="footer-note">
-      Secure Access • ZKR Online Service
-    </div>
+    <div id="statusText" class="status-text">বুটামটো টিপি চাওক</div>
   </div>
 
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-    import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
-    import {
-      getAuth,
-      GoogleAuthProvider,
-      signInWithPopup,
-      signInWithRedirect,
-      getRedirectResult,
-      onAuthStateChanged,
-      setPersistence,
-      browserLocalPersistence
-    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-
-    // ⚠️ ইয়াত আপোনাৰ মূল সেৱাৰ পেজটোৰ Google Site লিংকটো দিয়ক
-    const MAIN_WEBSITE_URL = "https://sites.google.com/view/zkr-online-service-01/2?authuser=0";
-
-    const firebaseConfig = {
-      apiKey: "AIzaSyCMHsUtKxyskzyj_nL1axtBImu4unfwzqI",
-      authDomain: "zkr-online-service.firebaseapp.com",
-      projectId: "zkr-online-service",
-      storageBucket: "zkr-online-service.firebasestorage.app",
-      messagingSenderId: "131098574999",
-      appId: "1:131098574999:web:ef6a50322390a3900e69d2",
-      measurementId: "G-YTQY6TCN0K"
-    };
-
     const statusText = document.getElementById("statusText");
     const loginBtn = document.getElementById("loginBtn");
 
-    const app = initializeApp(firebaseConfig);
-    let analytics = null;
-    try {
-      analytics = getAnalytics(app);
-    } catch (e) {}
+    statusText.textContent = "স্ক্ৰিপ্ট লোড হৈছে...";
 
-    const auth = getAuth(app);
-    const provider = new GoogleAuthProvider();
-    provider.setCustomParameters({ prompt: "select_account" });
-
-    function trackAnalytics(eventName, params = {}) {
+    (async () => {
       try {
-        if (analytics) {
-          logEvent(analytics, eventName, params);
-        }
-        if (typeof gtag === "function") {
-          gtag("event", eventName, params);
-        }
-      } catch (e) {}
-    }
+        const { initializeApp } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js");
+        const {
+          getAuth,
+          GoogleAuthProvider,
+          signInWithPopup,
+          signInWithRedirect,
+          getRedirectResult,
+          onAuthStateChanged,
+          setPersistence,
+          browserLocalPersistence
+        } = await import("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js");
 
-    setPersistence(auth, browserLocalPersistence).catch(() => {});
+        const MAIN_WEBSITE_URL = "https://sites.google.com/view/zkr-online-service-01/2?authuser=0";
 
-    getRedirectResult(auth).catch((err) => {
-      if (err && err.message) {
-        statusText.textContent = "লগিন ত্ৰুটি: " + err.message;
-      }
-    });
+        const firebaseConfig = {
+          apiKey: "AIzaSyCMHsUtKxyskzyj_nL1axtb1mu4unfwzqI",
+          authDomain: "zkr-online-service.firebaseapp.com",
+          projectId: "zkr-online-service",
+          storageBucket: "zkr-online-service.firebasestorage.app",
+          messagingSenderId: "131098574999",
+          appId: "1:131098574999:web:ef6a50322390a3900e69d2",
+          measurementId: "G-YTQY6TCN0K"
+        };
 
-    onAuthStateChanged(auth, (user) => {
-      if (user) {
-        trackAnalytics("login", { method: "Google" });
-        statusText.textContent = "লগিন সফল হৈছে! ৱেবছাইটলৈ লৈ যোৱা হৈছে...";
-        setTimeout(() => {
-          window.location.replace(MAIN_WEBSITE_URL);
-        }, 700);
-      } else {
-        statusText.textContent = "";
-      }
-    });
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+        provider.setCustomParameters({ prompt: "select_account" });
 
-    loginBtn.addEventListener("click", async () => {
-      trackAnalytics("login_button_click");
-      statusText.textContent = "Google একাউণ্ট খোলা হৈছে...";
-
-      try {
-        await setPersistence(auth, browserLocalPersistence);
-        await signInWithPopup(auth, provider);
-      } catch (err) {
-        if (
-          err.code === "auth/popup-blocked" ||
-          err.code === "auth/cancelled-popup-request" ||
-          err.code === "auth/operation-not-supported-in-this-environment"
-        ) {
-          try {
-            await signInWithRedirect(auth, provider);
-          } catch (redirectErr) {
-            statusText.textContent = "ত্ৰুটি: " + (redirectErr.message || redirectErr.code);
+        await setPersistence(auth, browserLocalPersistence).catch(() => {});
+        await getRedirectResult(auth).catch((err) => {
+          if (err && err.message) {
+            statusText.textContent = "লগিন ত্ৰুটি: " + err.message;
           }
-        } else {
-          statusText.textContent = "ত্ৰুটি: " + (err.message || err.code);
-        }
+        });
+
+        let redirected = false;
+        onAuthStateChanged(auth, (user) => {
+          if (user && !redirected) {
+            redirected = true;
+            if (typeof gtag === "function") {
+              gtag("event", "login", { method: "Google" });
+            }
+            statusText.textContent = "লগিন সফল! মূল পেজলৈ যোৱা হৈছে...";
+            setTimeout(() => {
+              window.location.replace(MAIN_WEBSITE_URL);
+            }, 500);
+          } else if (!user) {
+            statusText.textContent = "লগিন কৰিবলৈ বুটামটো টিপক";
+          }
+        });
+
+        loginBtn.addEventListener("click", async () => {
+          if (typeof gtag === "function") {
+            gtag("event", "login_button_click");
+          }
+          statusText.textContent = "Google লগিন খোলা হৈছে...";
+
+          try {
+            await setPersistence(auth, browserLocalPersistence);
+            await signInWithPopup(auth, provider);
+          } catch (popErr) {
+            try {
+              await signInWithRedirect(auth, provider);
+            } catch (redErr) {
+              statusText.textContent = "ত্ৰুটি: " + (redErr && redErr.message ? redErr.message : redErr);
+            }
+          }
+        });
+      } catch (err) {
+        statusText.textContent = "ত্ৰুটি: " + (err && err.message ? err.message : err);
       }
-    });
+    })();
   </script>
 </body>
 </html>
