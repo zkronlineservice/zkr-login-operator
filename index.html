@@ -173,11 +173,11 @@
     </button>
 
     <div class="disclaimer">
-      টোকা: লগিন সফল হোৱাৰ পিছত আপুনি পোনপটীয়াকৈ সংশ্লিষ্ট অফিচিয়েল চৰকাৰী ৱেবছাইটলৈ যাব।
+      Note: লগিন সফল হোৱাৰ পিছত আপুনি পোনপটীয়াকৈ সংশ্লিষ্ট অফিচিয়েল চৰকাৰী ৱেবছাইটলৈ যাব পৰিব।
     </div>
   </div>
 
-  <script type="module">
+    <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
     import {
       getAuth,
@@ -202,6 +202,7 @@
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
+    provider.setCustomParameters({ prompt: "select_account" });
 
     let pendingUrl = null;
     let currentUser = null;
@@ -210,7 +211,11 @@
     const loginBoxEl = document.getElementById("loginBox");
     const logoutBtnEl = document.getElementById("logoutBtn");
 
-    getRedirectResult(auth).catch(() => {});
+    getRedirectResult(auth).catch((err) => {
+      if (err && err.message) {
+        alert("Redirect Error: " + err.message);
+      }
+    });
 
     onAuthStateChanged(auth, (user) => {
       currentUser = user;
@@ -244,10 +249,18 @@
       try {
         await signInWithPopup(auth, provider);
       } catch (err) {
-        try {
-          await signInWithRedirect(auth, provider);
-        } catch (redirectErr) {
-          alert("লগিন কৰোঁতে অসুবিধা হ’ল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক।");
+        if (
+          err.code === "auth/popup-blocked" ||
+          err.code === "auth/cancelled-popup-request" ||
+          err.code === "auth/operation-not-supported-in-this-environment"
+        ) {
+          try {
+            await signInWithRedirect(auth, provider);
+          } catch (redirectErr) {
+            alert("লগিন ত্ৰুটি: " + (redirectErr.message || redirectErr.code));
+          }
+        } else {
+          alert("Google Sign-In ত্ৰুটি: " + (err.message || err.code));
         }
       }
     };
@@ -256,6 +269,5 @@
       await signOut(auth);
       pendingUrl = null;
     };
-  </script>
-</body>
-</html>
+            </script>
+            
