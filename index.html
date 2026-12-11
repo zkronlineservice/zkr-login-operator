@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="as">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZKR Online Service - Official Portal Gate</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6fb;
+      margin: 0;
+      padding: 20px;
+      color: #1f2937;
+    }
+    .container {
+      max-width: 520px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 22px;
+      color: #0f172a;
+    }
+    .sub {
+      margin: 0 0 18px;
+      font-size: 14px;
+      color: #4b5563;
+      line-height: 1.5;
+    }
+    .status-bar {
+      background: #eef2ff;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .service-btn {
+      width: 100%;
+      padding: 13px 16px;
+      margin-bottom: 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      background: #f9fafb;
+      font-size: 15px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+    }
+    .service-btn:hover {
+      background: #e0e7ff;
+      border-color: #6366f1;
+    }
+    .login-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #fffbeb;
+      border: 1px solid #f59e0b;
+    }
+    .google-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      background: #2563eb;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .logout-btn {
+      border: none;
+      background: #ef4444;
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+      display: none;
+    }
+    .note {
+      margin-top: 16px;
+      font-size: 12px;
+      color: #6b7280;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>ZKR Online Service</h1>
+    <p class="sub">
+      সেৱাৰ তালিকা সকলোৱে চাব পাৰিব। অফিচিয়েল চৰকাৰী লিংক খুলিবলৈ Google-ৰে লগিন কৰাটো প্ৰয়োজন।
+    </p>
+
+    <div class="status-bar">
+      <span id="userStatus">অৱস্থা: লগিন হোৱা নাই</span>
+      <button id="logoutBtn" class="logout-btn" onclick="logoutUser()">Logout</button>
+    </div>
+
+    <!-- Official Service Buttons (Replace URLs with official portal links) -->
+    <button class="service-btn" onclick="handleOfficialLink('https://voters.eci.gov.in/')">
+      🗳️ Official Voter Portal
+    </button>
+
+    <button class="service-btn" onclick="handleOfficialLink('https://www.onlineservices.nsdl.com/paam/endUserRegisterContact.html')">
+      💳 Official PAN Portal
+    </button>
+
+    <button class="service-btn" onclick="handleOfficialLink('https://nfsa.gov.in/')">
+      🌾 Official Ration Portal
+    </button>
+
+    <!-- Login Prompt Box -->
+    <div id="loginBox" class="login-box">
+      <strong>অফিচিয়েল লিংক খুলিবলৈ অনুগ্ৰহ কৰি Google-ৰে লগিন কৰক।</strong>
+      <button class="google-btn" onclick="signInWithGoogle()">Sign in with Google</button>
+    </div>
+
+    <p class="note">
+      টোকা: এই পেজটোৱে কেৱল চৰকাৰী অফিচিয়েল প’ৰ্টেলৰ দিশে নিৰ্দেশনা দিয়ে। কোনো ব্যক্তিগত তথ্য বা পাছৱৰ্ড ইয়াত সংৰক্ষণ কৰা নহয়।
+    </p>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      GoogleAuthProvider,
+      signInWithPopup,
+      signInWithRedirect,
+      getRedirectResult,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCMHsUtKxyskzyj_nL1axtBImu4unfwzqI",
+      authDomain: "zkr-online-service.firebaseapp.com",
+      projectId: "zkr-online-service",
+      storageBucket: "zkr-online-service.firebasestorage.app",
+      messagingSenderId: "131098574999",
+      appId: "1:131098574999:web:ef6a50322390a3900e69d2",
+      measurementId: "G-YTQY6TCN0K"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const provider = new GoogleAuthProvider();
+
+    let pendingUrl = null;
+    let currentUser = null;
+
+    const userStatusEl = document.getElementById("userStatus");
+    const loginBoxEl = document.getElementById("loginBox");
+    const logoutBtnEl = document.getElementById("logoutBtn");
+
+    getRedirectResult(auth).catch(() => {});
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (user) {
+        userStatusEl.textContent = "লগিন হৈছে: " + (user.displayName || user.email);
+        logoutBtnEl.style.display = "inline-block";
+        loginBoxEl.style.display = "none";
+
+        if (pendingUrl) {
+          const urlToOpen = pendingUrl;
+          pendingUrl = null;
+          window.open(urlToOpen, "_blank", "noopener,noreferrer");
+        }
+      } else {
+        userStatusEl.textContent = "অৱস্থা: লগিন হোৱা নাই";
+        logoutBtnEl.style.display = "none";
+      }
+    });
+
+    window.handleOfficialLink = function (url) {
+      if (currentUser) {
+        window.open(url, "_blank", "noopener,noreferrer");
+      } else {
+        pendingUrl = url;
+        loginBoxEl.style.display = "block";
+        loginBoxEl.scrollIntoView({ behavior: "smooth" });
+      }
+    };
+
+    window.signInWithGoogle = async function () {
+      try {
+        await signInWithPopup(auth, provider);
+      } catch (err) {
+        try {
+          await signInWithRedirect(auth, provider);
+        } catch (redirectErr) {
+          alert("লগিন কৰোঁতে অসুবিধা হ’ল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক।");
+        }
+      }
+    };
+
+    window.logoutUser = async function () {
+      await signOut(auth);
+      pendingUrl = null;
+    };
+  </script>
+</body>
+</html>
