@@ -128,13 +128,13 @@
   <div class="login-card">
     <div class="logo-badge">ZKR</div>
     <h1>ZKR Online Service</h1>
-    <p class="subtitle">আমাৰ ডিজিটেল সেৱা প’ৰ্টেলত প্ৰৱেশ কৰিবলৈ অনুগ্ৰহ কৰি লগিন কৰক</p>
+    <p class="subtitle">আমাৰ ডিজিটেল সেৱা প’ৰ্টেলত প্ৰৱেশ কৰিবলৈ অনুগ্ৰহ কৰি এবাৰ লগিন কৰক</p>
 
     <div class="info-box">
       এবাৰ লগিন কৰাৰ পিছত দ্বিতীয়বাৰ লগিন কৰাৰ প্ৰয়োজন নহ’ব।
     </div>
 
-    <button id="loginBtn" class="google-btn" onclick="signInWithGoogle()">
+    <button id="loginBtn" type="button" class="google-btn">
       <svg class="google-icon" viewBox="0 0 24 24">
         <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
         <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
@@ -165,10 +165,11 @@
       browserLocalPersistence
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
-    https://sites.google.com/view/zkr-online-service-01/2?authuser=0
+    // ⚠️ ইয়াত আপোনাৰ মূল সেৱাৰ পেজটোৰ Google Site লিংকটো দিয়ক
+    const MAIN_WEBSITE_URL = "https://sites.google.com/view/zkr-online-service-01/2?authuser=0";
 
     const firebaseConfig = {
-      apiKey: "AIzaSyCMHsUtKxyskzyj_nL1axtb1mu4unfwzqI",
+      apiKey: "AIzaSyCMHsUtKxyskzyj_nL1axtBImu4unfwzqI",
       authDomain: "zkr-online-service.firebaseapp.com",
       projectId: "zkr-online-service",
       storageBucket: "zkr-online-service.firebasestorage.app",
@@ -177,13 +178,29 @@
       measurementId: "G-YTQY6TCN0K"
     };
 
+    const statusText = document.getElementById("statusText");
+    const loginBtn = document.getElementById("loginBtn");
+
     const app = initializeApp(firebaseConfig);
-    const analytics = getAnalytics(app);
+    let analytics = null;
+    try {
+      analytics = getAnalytics(app);
+    } catch (e) {}
+
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
 
-    const statusText = document.getElementById("statusText");
+    function trackAnalytics(eventName, params = {}) {
+      try {
+        if (analytics) {
+          logEvent(analytics, eventName, params);
+        }
+        if (typeof gtag === "function") {
+          gtag("event", eventName, params);
+        }
+      } catch (e) {}
+    }
 
     setPersistence(auth, browserLocalPersistence).catch(() => {});
 
@@ -195,13 +212,7 @@
 
     onAuthStateChanged(auth, (user) => {
       if (user) {
-        try {
-          logEvent(analytics, "login", { method: "Google" });
-          if (typeof gtag === "function") {
-            gtag("event", "login", { method: "Google" });
-          }
-        } catch (e) {}
-
+        trackAnalytics("login", { method: "Google" });
         statusText.textContent = "লগিন সফল হৈছে! ৱেবছাইটলৈ লৈ যোৱা হৈছে...";
         setTimeout(() => {
           window.location.replace(MAIN_WEBSITE_URL);
@@ -211,15 +222,10 @@
       }
     });
 
-    window.signInWithGoogle = async function () {
-      try {
-        logEvent(analytics, "login_button_click");
-        if (typeof gtag === "function") {
-          gtag("event", "login_button_click");
-        }
-      } catch (e) {}
-
+    loginBtn.addEventListener("click", async () => {
+      trackAnalytics("login_button_click");
       statusText.textContent = "Google একাউণ্ট খোলা হৈছে...";
+
       try {
         await setPersistence(auth, browserLocalPersistence);
         await signInWithPopup(auth, provider);
@@ -238,7 +244,7 @@
           statusText.textContent = "ত্ৰুটি: " + (err.message || err.code);
         }
       }
-    };
+    });
   </script>
 </body>
 </html>
