@@ -3,182 +3,157 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZKR Online Service - Official Portal Gateway</title>
+  <title>ZKR Online Service - Login</title>
+
+  <!-- Google Analytics (GA4) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-YTQY6TCN0K"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', 'G-YTQY6TCN0K');
+  </script>
+
   <style>
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Arial, sans-serif;
+      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
     }
     body {
-      background: #f3f6fb;
-      color: #1e293b;
-      padding: 16px;
-    }
-    .container {
-      max-width: 540px;
-      margin: 0 auto;
-      background: #ffffff;
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
-    }
-    .header {
-      text-align: center;
-      border-bottom: 1px solid #e2e8f0;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-    }
-    .header h1 {
-      font-size: 21px;
-      color: #0f172a;
-    }
-    .header p {
-      font-size: 13px;
-      color: #64748b;
-      margin-top: 4px;
-    }
-    .user-bar {
+      min-height: 100vh;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      padding: 10px 12px;
-      border-radius: 10px;
-      margin-bottom: 18px;
-      font-size: 13px;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 50%, #2563eb 100%);
+      padding: 20px;
     }
-    .logout-btn {
-      background: #ef4444;
-      color: #fff;
-      border: none;
-      padding: 6px 12px;
-      border-radius: 6px;
-      font-size: 12px;
-      cursor: pointer;
-      display: none;
-    }
-    .login-box {
-      display: none;
-      background: #fefce8;
-      border: 1px solid #fde047;
-      padding: 16px;
-      border-radius: 10px;
+    .login-card {
+      width: 100%;
+      max-width: 400px;
+      background: #ffffff;
+      border-radius: 22px;
+      padding: 34px 26px;
       text-align: center;
-      margin-bottom: 18px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.28);
+      animation: fadeIn 0.4s ease;
     }
-    .login-box p {
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .logo-badge {
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 16px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #1d4ed8, #3b82f6);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: 1px;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.35);
+    }
+    h1 {
+      font-size: 23px;
+      color: #0f172a;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .subtitle {
       font-size: 14px;
-      margin-bottom: 12px;
-      color: #854d0e;
-      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 24px;
+      line-height: 1.5;
+    }
+    .info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #334155;
+      margin-bottom: 22px;
     }
     .google-btn {
-      background: #1d4ed8;
-      color: #ffffff;
-      border: none;
-      padding: 12px 18px;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
       width: 100%;
-    }
-    .section-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #0f172a;
-      margin: 18px 0 10px;
-      padding-left: 8px;
-      border-left: 4px solid #2563eb;
-    }
-    .service-btn {
-      display: block;
-      width: 100%;
-      text-align: left;
-      background: #f8fafc;
-      border: 1px solid #cbd5e1;
-      padding: 13px 14px;
-      border-radius: 10px;
-      margin-bottom: 10px;
-      font-size: 14px;
-      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #ffffff;
       color: #1e293b;
+      border: 1.5px solid #cbd5e1;
+      padding: 13px 18px;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
       cursor: pointer;
-      transition: 0.2s;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
     }
-    .service-btn:hover {
-      background: #e0e7ff;
-      border-color: #6366f1;
+    .google-btn:hover {
+      background: #f1f5f9;
+      border-color: #94a3b8;
+      transform: translateY(-1px);
     }
-    .disclaimer {
-      margin-top: 20px;
-      font-size: 12px;
-      color: #64748b;
-      text-align: center;
-      line-height: 1.5;
+    .google-btn:active {
+      transform: scale(0.99);
+    }
+    .google-icon {
+      width: 20px;
+      height: 20px;
+    }
+    .status-text {
+      margin-top: 16px;
+      font-size: 13px;
+      color: #2563eb;
+      font-weight: 600;
+      min-height: 20px;
+    }
+    .footer-note {
+      margin-top: 22px;
+      padding-top: 14px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 11.5px;
+      color: #94a3b8;
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
-      <h1>ZKR Online Service</h1>
-      <p>অফিচিয়েল চৰকাৰী প’ৰ্টেল গেটৱে</p>
+  <div class="login-card">
+    <div class="logo-badge">ZKR</div>
+    <h1>ZKR Online Service</h1>
+    <p class="subtitle">আমাৰ ডিজিটেল সেৱা প’ৰ্টেলত প্ৰৱেশ কৰিবলৈ অনুগ্ৰহ কৰি লগিন কৰক</p>
+
+    <div class="info-box">
+      এবাৰ লগিন কৰাৰ পিছত দ্বিতীয়বাৰ লগিন কৰাৰ প্ৰয়োজন নহ’ব।
     </div>
 
-    <div class="user-bar">
-      <span id="userStatus">লগিন অৱস্থা: লগিন কৰা হোৱা নাই</span>
-      <button id="logoutBtn" class="logout-btn" onclick="logoutUser()">Logout</button>
-    </div>
-
-    <div id="loginBox" class="login-box">
-      <p>অফিচিয়েল চৰকাৰী সেৱাত প্ৰৱেশ কৰিবলৈ অনুগ্ৰহ কৰি Google-ৰে লগিন কৰক</p>
-      <button class="google-btn" onclick="signInWithGoogle()">Sign in with Google</button>
-    </div>
-
-    <!-- Voter Service Section -->
-    <div class="section-title">Voter Service (ভোটাৰ সেৱা)</div>
-    <button class="service-btn" onclick="openOfficialLink('https://voters.eci.gov.in/form8')">
-      1. Apply Form 8
-    </button>
-    <button class="service-btn" onclick="openOfficialLink('https://voters.eci.gov.in/form6')">
-      2. Apply form 6
-    </button>
-    <button class="service-btn" onclick="openOfficialLink('https://voters.eci.gov.in/home/track')">
-      3. Track Application status
-    </button>
-    <button class="service-btn" onclick="openOfficialLink('https://voters.eci.gov.in/home/e-epic-download')">
-      4. Download e-Voter Card
-    </button>
-    <button class="service-btn" onclick="openOfficialLink('https://electoralsearch.eci.gov.in/uesfmempmlkypo')">
-      5. Search Your Name in Voter list
+    <button id="loginBtn" class="google-btn" onclick="signInWithGoogle()">
+      <svg class="google-icon" viewBox="0 0 24 24">
+        <path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58v3h3.86c2.26-2.09 3.56-5.17 3.56-8.82z"/>
+        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.86-3c-1.08.72-2.45 1.16-4.07 1.16-3.13 0-5.78-2.11-6.73-4.96H1.29v3.09C3.26 21.3 7.31 24 12 24z"/>
+        <path fill="#FBBC05" d="M5.27 14.29c-.25-.72-.38-1.49-.38-2.29s.14-1.57.38-2.29V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.98-3.09z"/>
+        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.98 3.09c.95-2.85 3.6-4.96 6.73-4.96z"/>
+      </svg>
+      Continue with Google
     </button>
 
-    <!-- PAN Card Service Section -->
-    <div class="section-title">PAN Card service (পেন কাৰ্ড সেৱা)</div>
-    <button class="service-btn" onclick="openOfficialLink('https://onlineservices.proteantech.in/paam/endUserRegisterContact.html#left-icon-tab1')">
-      1. Apply for New PAN
-    </button>
-    <button class="service-btn" onclick="openOfficialLink('https://onlineservices.proteantech.in/paam/endUserRegisterContact.html#left-icon-tab1')">
-      2. Change/ Correction/ Update in PAN Data
-    </button>
-    <button class="service-btn" onclick="openOfficialLink('https://onlineservices.proteantech.in/paam/endUserAddressUpdate.html')">
-      3. Change mobile number or email address
-    </button>
-    <button class="service-btn" onclick="openOfficialLink('https://tin.tin.proteantech.in/pantan/StatusTrack.html')">
-      4. Track PAN Application status
-    </button>
+    <div id="statusText" class="status-text">পৰীক্ষা কৰি থকা হৈছে...</div>
 
-    <div class="disclaimer">
-      Note: লগিন সফল হোৱাৰ পিছত আপুনি পোনপটীয়াকৈ সংশ্লিষ্ট অফিচিয়েল চৰকাৰী ৱেবছাইটলৈ যাব পৰিব।
+    <div class="footer-note">
+      Secure Access • ZKR Online Service
     </div>
   </div>
 
-    <script type="module">
+  <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getAnalytics, logEvent } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-analytics.js";
     import {
       getAuth,
       GoogleAuthProvider,
@@ -186,8 +161,11 @@
       signInWithRedirect,
       getRedirectResult,
       onAuthStateChanged,
-      signOut
+      setPersistence,
+      browserLocalPersistence
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    https://sites.google.com/view/zkr-online-service-01/2?authuser=0
 
     const firebaseConfig = {
       apiKey: "AIzaSyCMHsUtKxyskzyj_nL1axtb1mu4unfwzqI",
@@ -200,63 +178,67 @@
     };
 
     const app = initializeApp(firebaseConfig);
+    const analytics = getAnalytics(app);
     const auth = getAuth(app);
     const provider = new GoogleAuthProvider();
     provider.setCustomParameters({ prompt: "select_account" });
 
-    let pendingUrl = null;
-    let currentUser = null;
+    const statusText = document.getElementById("statusText");
 
-    const userStatusEl = document.getElementById("userStatus");
-    const loginBoxEl = document.getElementById("loginBox");
-    const logoutBtnEl = document.getElementById("logoutBtn");
+    setPersistence(auth, browserLocalPersistence).catch(() => {});
 
     getRedirectResult(auth).catch((err) => {
       if (err && err.message) {
-        alert("Redirect Error: " + err.message);
+        statusText.textContent = "লগিন ত্ৰুটি: " + err.message;
       }
     });
 
     onAuthStateChanged(auth, (user) => {
-      currentUser = user;
       if (user) {
-        userStatusEl.textContent = "লগিন হৈছে: " + (user.displayName || user.email);
-        loginBoxEl.style.display = "none";
-        logoutBtnEl.style.display = "inline-block";
+        try {
+          logEvent(analytics, "login", { method: "Google" });
+          if (typeof gtag === "function") {
+            gtag("event", "login", { method: "Google" });
+          }
+        } catch (e) {}
 
-        if (pendingUrl) {
-          const target = pendingUrl;
-          pendingUrl = null;
-          window.location.href = target;
-        }
+        statusText.textContent = "লগিন সফল হৈছে! ৱেবছাইটলৈ লৈ যোৱা হৈছে...";
+        setTimeout(() => {
+          window.location.replace(MAIN_WEBSITE_URL);
+        }, 700);
       } else {
-        userStatusEl.textContent = "লগিন অৱস্থা: লগিন কৰা হোৱা নাই";
-        logoutBtnEl.style.display = "none";
+        statusText.textContent = "";
       }
     });
 
-    window.openOfficialLink = function (url) {
-      if (currentUser) {
-        window.location.href = url;
-      } else {
-        pendingUrl = url;
-        loginBoxEl.style.display = "block";
-        loginBoxEl.scrollIntoView({ behavior: "smooth" });
-      }
-    };
-
-        window.signInWithGoogle = async function () {
+    window.signInWithGoogle = async function () {
       try {
-        await signInWithRedirect(auth, provider);
+        logEvent(analytics, "login_button_click");
+        if (typeof gtag === "function") {
+          gtag("event", "login_button_click");
+        }
+      } catch (e) {}
+
+      statusText.textContent = "Google একাউণ্ট খোলা হৈছে...";
+      try {
+        await setPersistence(auth, browserLocalPersistence);
+        await signInWithPopup(auth, provider);
       } catch (err) {
-        alert("লগিন ত্ৰুটি: " + (err.message || err.code));
+        if (
+          err.code === "auth/popup-blocked" ||
+          err.code === "auth/cancelled-popup-request" ||
+          err.code === "auth/operation-not-supported-in-this-environment"
+        ) {
+          try {
+            await signInWithRedirect(auth, provider);
+          } catch (redirectErr) {
+            statusText.textContent = "ত্ৰুটি: " + (redirectErr.message || redirectErr.code);
+          }
+        } else {
+          statusText.textContent = "ত্ৰুটি: " + (err.message || err.code);
+        }
       }
     };
-      
-
-    window.logoutUser = async function () {
-      await signOut(auth);
-      pendingUrl = null;
-    };
-            </script>
-            
+  </script>
+</body>
+</html>
