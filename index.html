@@ -3,133 +3,178 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZKR Online Service - Official Portal Gate</title>
+  <title>ZKR Online Service - Official Portal Gateway</title>
   <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f4f6fb;
+    * {
+      box-sizing: border-box;
       margin: 0;
-      padding: 20px;
-      color: #1f2937;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    body {
+      background: #f3f6fb;
+      color: #1e293b;
+      padding: 16px;
     }
     .container {
-      max-width: 520px;
+      max-width: 540px;
       margin: 0 auto;
       background: #ffffff;
       border-radius: 14px;
-      padding: 22px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+      padding: 20px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
     }
-    h1 {
-      margin: 0 0 8px;
-      font-size: 22px;
+    .header {
+      text-align: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 14px;
+      margin-bottom: 16px;
+    }
+    .header h1 {
+      font-size: 21px;
       color: #0f172a;
     }
-    .sub {
-      margin: 0 0 18px;
-      font-size: 14px;
-      color: #4b5563;
-      line-height: 1.5;
-    }
-    .status-bar {
-      background: #eef2ff;
-      padding: 10px 12px;
-      border-radius: 8px;
+    .header p {
       font-size: 13px;
-      margin-bottom: 18px;
+      color: #64748b;
+      margin-top: 4px;
+    }
+    .user-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-    }
-    .service-btn {
-      width: 100%;
-      padding: 13px 16px;
-      margin-bottom: 12px;
-      border: 1px solid #d1d5db;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 10px 12px;
       border-radius: 10px;
-      background: #f9fafb;
-      font-size: 15px;
-      font-weight: 600;
-      text-align: left;
-      cursor: pointer;
-    }
-    .service-btn:hover {
-      background: #e0e7ff;
-      border-color: #6366f1;
-    }
-    .login-box {
-      display: none;
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 12px;
-      background: #fffbeb;
-      border: 1px solid #f59e0b;
-    }
-    .google-btn {
-      width: 100%;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      background: #2563eb;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      margin-top: 10px;
+      margin-bottom: 18px;
+      font-size: 13px;
     }
     .logout-btn {
-      border: none;
       background: #ef4444;
       color: #fff;
-      padding: 6px 10px;
+      border: none;
+      padding: 6px 12px;
       border-radius: 6px;
       font-size: 12px;
       cursor: pointer;
       display: none;
     }
-    .note {
-      margin-top: 16px;
+    .login-box {
+      display: none;
+      background: #fefce8;
+      border: 1px solid #fde047;
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 18px;
+    }
+    .login-box p {
+      font-size: 14px;
+      margin-bottom: 12px;
+      color: #854d0e;
+      font-weight: 600;
+    }
+    .google-btn {
+      background: #1d4ed8;
+      color: #ffffff;
+      border: none;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+    }
+    .section-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f172a;
+      margin: 18px 0 10px;
+      padding-left: 8px;
+      border-left: 4px solid #2563eb;
+    }
+    .service-btn {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 13px 14px;
+      border-radius: 10px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: #1e293b;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .service-btn:hover {
+      background: #e0e7ff;
+      border-color: #6366f1;
+    }
+    .disclaimer {
+      margin-top: 20px;
       font-size: 12px;
-      color: #6b7280;
-      line-height: 1.4;
+      color: #64748b;
+      text-align: center;
+      line-height: 1.5;
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <h1>ZKR Online Service</h1>
-    <p class="sub">
-      সেৱাৰ তালিকা সকলোৱে চাব পাৰিব। অফিচিয়েল চৰকাৰী লিংক খুলিবলৈ Google-ৰে লগিন কৰাটো প্ৰয়োজন।
-    </p>
+    <div class="header">
+      <h1>ZKR Online Service</h1>
+      <p>অফিচিয়েল চৰকাৰী প’ৰ্টেল গেটৱে</p>
+    </div>
 
-    <div class="status-bar">
-      <span id="userStatus">অৱস্থা: লগিন হোৱা নাই</span>
+    <div class="user-bar">
+      <span id="userStatus">লগিন অৱস্থা: লগিন কৰা হোৱা নাই</span>
       <button id="logoutBtn" class="logout-btn" onclick="logoutUser()">Logout</button>
     </div>
 
-    <!-- Official Service Buttons (Replace URLs with official portal links) -->
-    <button class="service-btn" onclick="handleOfficialLink('https://voters.eci.gov.in/')">
-      🗳️ Official Voter Portal
-    </button>
-
-    <button class="service-btn" onclick="handleOfficialLink('https://www.onlineservices.nsdl.com/paam/endUserRegisterContact.html')">
-      💳 Official PAN Portal
-    </button>
-
-    <button class="service-btn" onclick="handleOfficialLink('https://nfsa.gov.in/')">
-      🌾 Official Ration Portal
-    </button>
-
-    <!-- Login Prompt Box -->
     <div id="loginBox" class="login-box">
-      <strong>অফিচিয়েল লিংক খুলিবলৈ অনুগ্ৰহ কৰি Google-ৰে লগিন কৰক।</strong>
+      <p>অফিচিয়েল চৰকাৰী সেৱাত প্ৰৱেশ কৰিবলৈ অনুগ্ৰহ কৰি Google-ৰে লগিন কৰক</p>
       <button class="google-btn" onclick="signInWithGoogle()">Sign in with Google</button>
     </div>
 
-    <p class="note">
-      টোকা: এই পেজটোৱে কেৱল চৰকাৰী অফিচিয়েল প’ৰ্টেলৰ দিশে নিৰ্দেশনা দিয়ে। কোনো ব্যক্তিগত তথ্য বা পাছৱৰ্ড ইয়াত সংৰক্ষণ কৰা নহয়।
-    </p>
+    <!-- Voter Service Section -->
+    <div class="section-title">Voter Service (ভোটাৰ সেৱা)</div>
+    <button class="service-btn" onclick="openOfficialLink('https://voters.eci.gov.in/form8')">
+      1. Apply Form 8
+    </button>
+    <button class="service-btn" onclick="openOfficialLink('https://voters.eci.gov.in/form6')">
+      2. Apply form 6
+    </button>
+    <button class="service-btn" onclick="openOfficialLink('https://voters.eci.gov.in/home/track')">
+      3. Track Application status
+    </button>
+    <button class="service-btn" onclick="openOfficialLink('https://voters.eci.gov.in/home/e-epic-download')">
+      4. Download e-Voter Card
+    </button>
+    <button class="service-btn" onclick="openOfficialLink('https://electoralsearch.eci.gov.in/uesfmempmlkypo')">
+      5. Search Your Name in Voter list
+    </button>
+
+    <!-- PAN Card Service Section -->
+    <div class="section-title">PAN Card service (পেন কাৰ্ড সেৱা)</div>
+    <button class="service-btn" onclick="openOfficialLink('https://onlineservices.proteantech.in/paam/endUserRegisterContact.html#left-icon-tab1')">
+      1. Apply for New PAN
+    </button>
+    <button class="service-btn" onclick="openOfficialLink('https://onlineservices.proteantech.in/paam/endUserRegisterContact.html#left-icon-tab1')">
+      2. Change/ Correction/ Update in PAN Data
+    </button>
+    <button class="service-btn" onclick="openOfficialLink('https://onlineservices.proteantech.in/paam/endUserAddressUpdate.html')">
+      3. Change mobile number or email address
+    </button>
+    <button class="service-btn" onclick="openOfficialLink('https://tin.tin.proteantech.in/pantan/StatusTrack.html')">
+      4. Track PAN Application status
+    </button>
+
+    <div class="disclaimer">
+      টোকা: লগিন সফল হোৱাৰ পিছত আপুনি পোনপটীয়াকৈ সংশ্লিষ্ট অফিচিয়েল চৰকাৰী ৱেবছাইটলৈ যাব।
+    </div>
   </div>
 
   <script type="module">
@@ -171,23 +216,23 @@
       currentUser = user;
       if (user) {
         userStatusEl.textContent = "লগিন হৈছে: " + (user.displayName || user.email);
-        logoutBtnEl.style.display = "inline-block";
         loginBoxEl.style.display = "none";
+        logoutBtnEl.style.display = "inline-block";
 
         if (pendingUrl) {
-          const urlToOpen = pendingUrl;
+          const target = pendingUrl;
           pendingUrl = null;
-          window.open(urlToOpen, "_blank", "noopener,noreferrer");
+          window.location.href = target;
         }
       } else {
-        userStatusEl.textContent = "অৱস্থা: লগিন হোৱা নাই";
+        userStatusEl.textContent = "লগিন অৱস্থা: লগিন কৰা হোৱা নাই";
         logoutBtnEl.style.display = "none";
       }
     });
 
-    window.handleOfficialLink = function (url) {
+    window.openOfficialLink = function (url) {
       if (currentUser) {
-        window.open(url, "_blank", "noopener,noreferrer");
+        window.location.href = url;
       } else {
         pendingUrl = url;
         loginBoxEl.style.display = "block";
